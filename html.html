@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chaturbate — Example Embed</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin: 0; padding: 0; background:#f6f7fb; color:#111; }
+    .wrap { max-width: 1000px; margin: 32px auto; padding: 20px; background:#fff; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.06); }
+    h1 { font-size:1.25rem; margin:0 0 12px; }
+    p { margin: .5rem 0 1rem; }
+    .controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .btn { padding:10px 14px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer; text-decoration:none; color:inherit; }
+    .iframe-wrap { position:relative; padding-top:56.25%; /* 16:9 ratio */ background:#000; border-radius:8px; overflow:hidden; }
+    .iframe-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .notice { font-size:.9rem; color:#6b6b6b; }
+    /* Age gate simple modal */
+    .modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.6); }
+    .modal-card { background:#fff; padding:20px; border-radius:10px; width:92%; max-width:420px; text-align:center; }
+    .danger { color:#b00020; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Chaturbate — demo page</h1>
+    <p class="notice">This page links to or (optionally) embeds adult content. Only continue if you are 18+ and embedding/linking complies with the site’s terms and local law.</p>
+
+    <div class="controls">
+      <!-- Safe direct link (recommended since embedding rules vary) -->
+      <a class="btn" id="openRoom" href="https://chaturbate.com/ROOM_NAME_OR_URL" target="_blank" rel="noopener noreferrer">
+        Open room in new tab
+      </a>
+
+      <!-- Example: open in a popup window (optional) -->
+      <button class="btn" id="openPopup">Open in popup</button>
+    </div>
+
+    <!-- Optional iframe placeholder. Many adult platforms restrict or control embedding.
+         If you have an official embed snippet from Chaturbate, paste it here instead.
+         Example src below is a placeholder — DO NOT assume it works without checking docs. -->
+    <div class="iframe-wrap" id="iframeContainer" aria-hidden="true">
+      <!-- Replace the src below with the official embed code/URL from Chaturbate if they permit embedding -->
+      <iframe id="cframe" src="about:blank" title="Chaturbate embed placeholder" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+    </div>
+
+    <p class="notice">Tip: if the platform provides an official embed widget or affiliate widget, use that exact code rather than guessing iframe URLs.</p>
+  </div>
+
+  <!-- Age-gate modal -->
+  <div id="ageGate" class="modal" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="modal-card">
+      <h2 id="ageTitle">Are you 18 or older?</h2>
+      <p class="danger">This content is for adults only. If you are under 18, leave this page now.</p>
+      <div style="margin-top:14px;">
+        <button id="ageYes" class="btn">Yes — I'm 18+</button>
+        <button id="ageNo" class="btn" style="margin-left:8px;">No — Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Age gate logic
+    document.getElementById('ageYes').addEventListener('click', function(){
+      document.getElementById('ageGate').style.display = 'none';
+      // Un-hide/activate the iframe (only after confirmation)
+      const iframe = document.getElementById('cframe');
+      // example: keep blank until confirmed; if you have an official embed URL, set it here
+      // iframe.src = "https://chaturbate.com/ROOM_NAME/embed"; // <-- replace if you have official embed
+      document.getElementById('iframeContainer').setAttribute('aria-hidden','false');
+    });
+    document.getElementById('ageNo').addEventListener('click', function(){
+      window.location.href = 'about:blank';
+    });
+
+    // Popup open example
+    document.getElementById('openPopup').addEventListener('click', function(){
+      window.open('https://chaturbate.com/ROOM_NAME_OR_URL', 'chaturbate_popup', 'width=980,height=700,noopener');
+    });
+
+    // NOTE: Do not auto-play or silently load explicit content — respect browser autoplay policies and legal requirements.
+  </script>
+</body>
+</html>
